@@ -213,6 +213,12 @@ https://arduinoexpert.com/controlling-steam-valve-with-arduino-and-stepper-motor
 - Монтажная плата для датчиков  28x6
 
 ### Version
+#### 1.8.0 Переход на ETL 2.0.0
+- `platformio.ini`: `https://github.com/JimorMarlow/ETL@^2.0.0`
+- новый механизм подписок: `etl::settings::notify` с POD-callback и дескриптором подписки
+- код проекта не менялся: web-ui и настройки работают через `etl::webui` / `etl::settings` как раньше
+- сборка `esp32-wroom-38u`: RAM 51 424 (15.7%), Flash 1 199 716 (38.1%)
+
 #### 0.0.1
 Добавил основу проекта, настроил библиотеки
 #### 0.0.2

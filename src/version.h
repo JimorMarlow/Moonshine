@@ -6,8 +6,8 @@
 // and config files: package.json will be patched...
 
 #define MS_VERSION_MAJOR 1
-#define MS_VERSION_MINOR 7
-#define MS_VERSION_PATCH 3
+#define MS_VERSION_MINOR 8
+#define MS_VERSION_PATCH 0
 
 // Хелпер для stringify
 #define MS_STRINGIFY_HELPER(x) #x
