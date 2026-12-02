@@ -213,6 +213,10 @@ https://arduinoexpert.com/controlling-steam-valve-with-arduino-and-stepper-motor
 - Монтажная плата для датчиков  28x6
 
 ### Version
+#### 1.8.1 Uptime от включения устройства
+- `/api/state`: `uptime_ms` считается как `millis()` в обработчике, а не из последнего обновления состояния
+- карточка uptime на странице показывает реальное время работы устройства, даже без подключённых датчиков
+
 #### 1.8.0 Переход на ETL 2.0.0
 - `platformio.ini`: `https://github.com/JimorMarlow/ETL@^2.0.0`
 - новый механизм подписок: `etl::settings::notify` с POD-callback и дескриптором подписки

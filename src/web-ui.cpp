@@ -436,6 +436,9 @@ namespace webui
         if (s_state_getter) {
             settings::moonshine::state_t state = s_state_getter();
 
+            // Uptime — время с включения, не зависит от наличия датчиков
+            state.uptime_ms = millis();
+
             // JSON собирается в стековый буфер: без десятков временных String каждые 500 мс
             char json[320];
             state_to_json(state, json, sizeof(json));
