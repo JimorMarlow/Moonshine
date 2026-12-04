@@ -60,6 +60,8 @@ Even a one-line answer, an error report or a question starts with it.
 - `src/pinout.h` — the actual pin assignment. Do not change it without explicit user confirmation.
 - `platformio.ini` — dependencies are pinned (ETL, Gyver libraries, LiquidCrystal_I2C).
   Add a new library only on request; do not bump versions "while at it".
+- **Never raise the ETL version in `lib_deps` on your own.** Ask the user and wait for an explicit
+  "yes": the pin switches the firmware to a specific release, which may not be published yet.
 - `src/version.h` — firmware version; `sync_version.py` copies it into `package.json` at build time.
   Bump PATCH for regular changes, MINOR for new features.
 - Web UI (`src/web-ui.cpp`): the HTML page lives in PROGMEM (`HTML_PAGE`); keep large strings in

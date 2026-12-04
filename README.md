@@ -213,6 +213,12 @@ https://arduinoexpert.com/controlling-steam-valve-with-arduino-and-stepper-motor
 - Монтажная плата для датчиков  28x6
 
 ### Version
+#### 1.8.2 Переход на ETL 2.1.3, убран PubSubClient
+- `platformio.ini`: `https://github.com/JimorMarlow/ETL@^2.1.3`
+- убрана зависимость `knolleary/PubSubClient@^2.8`: с ETL 2.1.0 библиотека работает на `espMqttClient`,
+  а в коде проекта PubSubClient не использовался
+- код проекта не менялся: `etl::webui` / `etl::settings` без изменений API
+
 #### 1.8.1 Uptime от включения устройства
 - `/api/state`: `uptime_ms` считается как `millis()` в обработчике, а не из последнего обновления состояния
 - карточка uptime на странице показывает реальное время работы устройства, даже без подключённых датчиков
