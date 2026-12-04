@@ -213,10 +213,18 @@ https://arduinoexpert.com/controlling-steam-valve-with-arduino-and-stepper-motor
 - Монтажная плата для датчиков  28x6
 
 ### Version
-#### 1.8.2 Переход на ETL 2.1.3, убран PubSubClient
-- `platformio.ini`: `https://github.com/JimorMarlow/ETL@^2.1.3`
+#### 1.8.3 Оформление перехода на ETL 2.1.4
+- функциональных изменений нет: переход на ETL 2.1.4 и удаление `knolleary/PubSubClient` вошли в 1.8.2
+- запись 1.8.2 поправлена: там значился ETL 2.1.3, а в `platformio.ini` ушёл 2.1.4
+- коммиту с этими изменениями (`08a51b5`) по ошибке достался текст коммита библиотеки ETL 2.1.4;
+  историю не переписываем, версия поднята, чтобы переход был зафиксирован отдельной записью
+- из `.pio/libdeps` убраны каталоги несуществующих окружений `nodemcuv2` и `nodemcuv3`
+
+#### 1.8.2 Переход на ETL 2.1.4, убран PubSubClient
+- `platformio.ini`: `https://github.com/JimorMarlow/ETL@^2.1.4`
 - убрана зависимость `knolleary/PubSubClient@^2.8`: с ETL 2.1.0 библиотека работает на `espMqttClient`,
   а в коде проекта PubSubClient не использовался
+- `espMqttClient` теперь ставится сам: зависимость объявлена в манифесте ETL 2.1.4 (`library.json`)
 - код проекта не менялся: `etl::webui` / `etl::settings` без изменений API
 
 #### 1.8.1 Uptime от включения устройства
