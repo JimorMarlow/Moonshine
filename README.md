@@ -213,6 +213,14 @@ https://arduinoexpert.com/controlling-steam-valve-with-arduino-and-stepper-motor
 - Монтажная плата для датчиков  28x6
 
 ### Version
+#### 1.8.4 Переход на ETL 2.1.5, убраны дублирующиеся зависимости
+- `platformio.ini`: `ETL@^2.1.5`; убраны `gyverlibs/FileData` и `bblanchon/ArduinoJson` — их ставит
+  манифест ETL, прямых `#include` этих библиотек в коде проекта нет
+- `gyverlibs/GTimer` оставлен: `main.cpp` включает `<GTimer.h>` напрямую, это своя зависимость,
+  а не транзитивная
+- проверено с нуля (пустой `.pio/libdeps`): FileData, ArduinoJson, espMqttClient и AsyncTCP
+  пришли из манифеста ETL; сборка RAM 51 424 (15.7%), Flash 1 199 624 (38.1%)
+
 #### 1.8.3 Оформление перехода на ETL 2.1.4
 - функциональных изменений нет: переход на ETL 2.1.4 и удаление `knolleary/PubSubClient` вошли в 1.8.2
 - запись 1.8.2 поправлена: там значился ETL 2.1.3, а в `platformio.ini` ушёл 2.1.4
